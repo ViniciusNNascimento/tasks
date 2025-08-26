@@ -49,7 +49,8 @@ public class TaskListMapperImpl implements TaskListMapper {
                 calculateTaskListProgress(taskList.getTasks()),
                 Optional.ofNullable(taskList.getTasks())
                         .map(tasks ->
-                                tasks.stream().map(taskMapper::toDto).toList()).orElse(null)
+                                tasks.stream().map(taskMapper::toDto).toList()
+                        ).orElse(null)
         );
     }
 
@@ -58,8 +59,9 @@ public class TaskListMapperImpl implements TaskListMapper {
             return null;
         }
 
-        long closedTaskCount = tasks.stream().filter(task ->
-                TaskStatus.CLOSED == task.getStatus()).count();
+        long closedTaskCount = tasks.stream()
+                .filter(task -> TaskStatus.CLOSED == task.getStatus()
+        ).count();
 
         return (double) closedTaskCount / tasks.size();
 
